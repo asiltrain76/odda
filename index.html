@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عُدّة | أدوات المعلم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: عملي ودود، كأنه زميل يناولك الأداة في الاستراحة
+   IDEA: صندوق عُدّة الحِرفي، أدراج ملونة لكل قسم وأدوات مرتبة
+   PICTURE: صندوق مفتوح تخرج منه ورقة PDF ومسطرة ومؤقت ورمز QR
+   COLOUR and TYPE: أزرق عميق للغطاء، أصفر المسطرة للتنبيه، أبيض للعمل؛ Readex Pro للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: شريط علوي، غلاف أزرق فيه العنوان والصندوق والبحث، ثم الأدراج والأدوات، والأداة تفتح كلوحة عمل */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1828);--ink:light-dark(#13233a,#eaf0f7);--mute:light-dark(#5a6b80,#9fb0c4);--card:light-dark(#f2f5f9,#15253b);--line:light-dark(#dbe3ec,#24384f);--blue:light-dark(#1d4e89,#163f70);--deep:light-dark(#123661,#0f2c4f);--sun:#ffc23d;--red:#e2463a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:12px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px "Readex Pro",sans-serif;color:#fff;text-decoration:none}
+.logo i{width:36px;height:36px;border-radius:9px;background:var(--sun);display:grid;place-items:center}
+.top small{opacity:.85;font-size:14px}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#" id="home"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#123661" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg></i>عُدّة</a>
+  <small>معلم تقني @asiltrain76</small>
+</div></header>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05}
+.hero p{font-size:17px;max-width:34em;opacity:.92;margin:14px 0 22px}
+.safe{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 14px;font-size:14px;margin-bottom:18px}
+.safe b{width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.search{display:flex;background:#fff;border-radius:14px;overflow:hidden;max-width:520px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.search input{flex:1;border:0;padding:14px 16px;font-size:16px;color:#13233a;background:#fff;min-height:52px}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid var(--sun)}
+.art{width:100%;max-width:470px;justify-self:center;aspect-ratio:1/0.86}
+.art svg{width:100%;height:100%;display:block}
+.float{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:340px}}
+</style>
+<section class="hero band"><div class="wrap">
+  <div>
+    <div class="safe"><b></b>ملفاتك لا تغادر جهازك</div>
+    <h1>أدوات المعلم كلها في متصفحه</h1>
+    <p>ادمج أوراق العمل، صغّر الصور، اصنع رمز QR، واختر طالباً بالقرعة. كل أداة تعمل على جهازك مباشرة، بلا تسجيل وبلا رفع لأي ملف، وتعمل من الجوال بسهولة.</p>
+    <label class="search"><span hidden>ابحث عن أداة</span><input id="q" type="search" placeholder="ابحث عن أداة… مثل: دمج، QR، مؤقت" autocomplete="off"></label>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 470 404">
+      <defs><linearGradient id="bx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd25e"/><stop offset="1" stop-color="#f0a91c"/></linearGradient>
+      <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdb7a"/><stop offset="1" stop-color="#f5b533"/></linearGradient></defs>
+      <ellipse cx="235" cy="384" rx="190" ry="16" fill="#0b2546" opacity=".35"/>
+      <path d="M70 150 L120 70 H350 L400 150Z" fill="url(#lid)"/><path d="M120 70 H350" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+      <g class="float">
+        <g transform="rotate(-10 150 150)"><rect x="105" y="58" width="96" height="124" rx="8" fill="#fff"/><rect x="117" y="74" width="54" height="22" rx="4" fill="#e2463a"/><text x="144" y="90" text-anchor="middle" font-family="Readex Pro" font-weight="700" font-size="14" fill="#fff">PDF</text><rect x="117" y="108" width="72" height="6" rx="3" fill="#cfd8e3"/><rect x="117" y="122" width="60" height="6" rx="3" fill="#cfd8e3"/><rect x="117" y="136" width="68" height="6" rx="3" fill="#cfd8e3"/></g>
+        <g transform="rotate(14 330 120)"><rect x="300" y="40" width="34" height="150" rx="5" fill="#ffffff"/><rect x="300" y="40" width="34" height="150" rx="5" fill="#ffc23d" opacity=".25"/><g stroke="#123661" stroke-width="2">
+          <path d="M300 56h12M300 72h18M300 88h12M300 104h18M300 120h12M300 136h18M300 152h12M300 168h18"/></g></g>
+        <g><circle cx="248" cy="96" r="38" fill="#fff"/><circle cx="248" cy="96" r="30" fill="none" stroke="#1d4e89" stroke-width="5"/><path d="M248 96V76M248 96l13 9" stroke="#e2463a" stroke-width="5" stroke-linecap="round"/><rect x="240" y="50" width="16" height="9" rx="3" fill="#fff"/></g>
+      </g>
+      <rect x="62" y="150" width="346" height="220" rx="18" fill="url(#bx)"/>
+      <rect x="62" y="150" width="346" height="12" fill="#ffffff" opacity=".35"/>
+      <rect x="62" y="232" width="346" height="8" fill="#c98a0c" opacity=".45"/>
+      <rect x="196" y="196" width="78" height="22" rx="11" fill="#123661"/>
+      <g transform="translate(300 262)"><rect width="78" height="78" rx="8" fill="#fff"/><g fill="#123661">
+        <rect x="8" y="8" width="20" height="20"/><rect x="50" y="8" width="20" height="20"/><rect x="8" y="50" width="20" height="20"/>
+        <rect x="34" y="10" width="8" height="8"/><rect x="34" y="34" width="10" height="10"/><rect x="52" y="40" width="8" height="8"/><rect x="40" y="56" width="8" height="8"/><rect x="58" y="58" width="12" height="12"/><rect x="12" y="36" width="8" height="8"/></g>
+        <g fill="#fff"><rect x="12" y="12" width="12" height="12"/><rect x="54" y="12" width="12" height="12"/><rect x="12" y="54" width="12" height="12"/></g><g fill="#123661"><rect x="15" y="15" width="6" height="6"/><rect x="57" y="15" width="6" height="6"/><rect x="15" y="57" width="6" height="6"/></g></g>
+      <g transform="translate(96 262)" fill="#123661" opacity=".9"><rect width="160" height="14" rx="7" opacity=".25"/><rect y="28" width="120" height="14" rx="7" opacity=".25"/><rect y="56" width="140" height="14" rx="7" opacity=".25"/></g>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.cat{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:500}
+.cat[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.drawer{margin-bottom:34px}
+.drawer h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.drawer h2 span{width:14px;height:14px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tool{display:flex;gap:12px;align-items:flex-start;text-align:start;background:var(--card);border:1.5px solid transparent;border-radius:16px;padding:16px;min-height:92px;transition:border-color .15s,transform .15s}
+.tool:hover:not([disabled]){border-color:var(--blue);transform:translateY(-2px)}
+.tool .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.tool b{display:block;font-weight:600;font-size:16px}
+.tool small{color:var(--mute);font-size:14px;line-height:1.45;display:block}
+.tool[disabled]{cursor:default;opacity:.62}
+.soon{font-size:12px;background:var(--line);border-radius:6px;padding:1px 7px;margin-inline-start:6px;font-weight:500}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<main class="band"><div class="wrap">
+  <div class="cats" id="cats" role="group" aria-label="الأقسام"></div>
+  <div id="list"></div>
+</div></main>
+
+<style>
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;display:none}
+.sheet.on{display:block}
+.bar{position:sticky;top:0;background:var(--deep);color:#fff;padding:10px max(5vw,16px);display:flex;align-items:center;gap:12px;z-index:2}
+.bar button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;min-height:44px;padding:0 14px}
+.bar h2{font-size:20px}
+.pane{max-width:860px;margin:0 auto;padding:24px max(5vw,16px) 60px}
+.pane .lead{color:var(--mute);margin:0 0 18px}
+.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;background:var(--card);cursor:pointer}
+.drop.over{border-color:var(--blue)}
+.drop input{display:none}
+.drop strong{display:block;font-size:17px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 22px;font-weight:600}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.files{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.files li{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:12px;padding:8px 12px}
+.files li span{flex:1;overflow-wrap:anywhere;font-size:15px}
+.files li em{color:var(--mute);font-style:normal;font-size:13px;white-space:nowrap}
+.mini{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);flex:none}
+.fld{display:grid;gap:6px;margin:12px 0}
+.fld label{font-weight:500}
+.fld input,.fld textarea,.fld select{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:16px;min-height:48px}
+.fld textarea{min-height:150px;resize:vertical}
+.msg{min-height:24px;color:var(--mute);font-size:15px}
+.big{font:700 clamp(64px,18vw,160px)/1 "Readex Pro",sans-serif;text-align:center;font-variant-numeric:tabular-nums;margin:20px 0;direction:ltr}
+.pick{font:700 clamp(34px,8vw,64px)/1.2 "Readex Pro",sans-serif;text-align:center;background:var(--card);border-radius:20px;padding:36px 16px;margin:18px 0;min-height:150px;display:grid;place-items:center;overflow-wrap:anywhere}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.groups div{background:var(--card);border-radius:14px;padding:14px}
+.groups h3{font-size:17px;margin-bottom:6px;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stats div{background:var(--card);border-radius:14px;padding:14px;text-align:center}
+.stats b{display:block;font:700 28px "Readex Pro",sans-serif}
+.stats small{color:var(--mute)}
+canvas.qr{display:block;margin:16px auto;max-width:100%;background:#fff;border-radius:12px;padding:12px}
+.cmp{display:grid;gap:10px}
+.cmp img{max-height:90px;max-width:120px;border-radius:8px;flex:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+<section class="sheet" id="sheet" aria-modal="true" role="dialog" aria-labelledby="tt">
+  <div class="bar"><button id="back">→ رجوع</button><h2 id="tt"></h2></div>
+  <div class="pane" id="pane"></div>
+</section>
+
+<style>
+.foot{background:var(--deep);color:#fff;text-align:center;font-size:15px}
+.foot p{margin:4px 0;opacity:.88}
+</style>
+<footer class="foot band">
+  <p><b>عُدّة</b>، أدوات مجانية تعمل داخل متصفحك</p>
+  <p>معلم تقني @asiltrain76</p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kb=n=>n<1048576?(n/1024).toFixed(0)+' ك.ب':(n/1048576).toFixed(2)+' م.ب';
+const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+
+/* حفظ الملفات: داخل Claude عبر قدرة التنزيل، وخارجه بالطريقة المعتادة */
+let dlP=null;
+const getDl=()=>{if(!dlP)dlP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);return dlP};
+async function save(name,data){
+  const d=await getDl();
+  if(d){try{await d.save({filename:name,data});toast('تم حفظ الملف');return}catch(e){if(e&&e.code==='declined'){toast('أُلغي الحفظ');return}}}
+  const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('جارٍ تنزيل الملف');
+}
+getDl();
+
+const CATS=[
+ {id:'pdf',name:'ملفات PDF',c:'#e2463a'},
+ {id:'img',name:'الصور',c:'#2f8fd8'},
+ {id:'class',name:'داخل الحصة',c:'#f08a00'},
+ {id:'grade',name:'التقويم والدرجات',c:'#7a4fd6'},
+ {id:'comm',name:'التواصل',c:'#1d9a8a'},
+ {id:'media',name:'الوسائط',c:'#d6447f'}];
+const I={
+ merge:'<path d="M8 4h6l4 4v12H8zM4 8v12h4"/>',split:'<path d="M6 3h8l4 4v14H6zM4 12h16"/>',img2pdf:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m4 16 5-5 4 4 3-3 4 4"/>',zip:'<path d="M6 3h8l4 4v14H6zM10 12h4M10 16h4"/>',
+ shrink:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',crop:'<path d="M6 2v16h16M2 6h16v16"/>',pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/>',
+ timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',team:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 20c0-2 1.5-4 4-4s4 2 4 4"/>',
+ sheet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',pct:'<path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 21h-4M21 14v3"/>',count:'<path d="M4 6h16M4 12h10M4 18h7"/><path d="M18 14v6M15 17h6"/>',
+ cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/>',gif:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>'};
+const TOOLS=[
+ {id:'merge',cat:'pdf',ic:'merge',name:'دمج ملفات PDF',d:'اجمع أوراق العمل في ملف واحد ورتبها كما تريد',k:'دمج جمع pdf ملفات'},
+ {id:'split',cat:'pdf',ic:'split',name:'استخراج صفحات',d:'خذ صفحات محددة من ملف PDF في ملف جديد',k:'تقسيم استخراج صفحات pdf'},
+ {id:'img2pdf',cat:'pdf',ic:'img2pdf',name:'تحويل الصور إلى PDF',d:'صور الجوال تصير ملفاً واحداً مرتباً',k:'صور pdf تحويل'},
+ {id:'pdfzip',cat:'pdf',ic:'zip',name:'ضغط ملف PDF',d:'تقليل حجم الملف قبل إرساله',k:'ضغط pdf حجم',soon:1},
+ {id:'shrink',cat:'img',ic:'shrink',name:'تصغير الصور وضغطها',d:'قلل الحجم والمقاس قبل الرفع على المنصات',k:'ضغط تصغير صورة حجم مقاس'},
+ {id:'crop',cat:'img',ic:'crop',name:'قص الصور',d:'اقتطع الجزء الذي تحتاجه من الصورة',k:'قص صورة',soon:1},
+ {id:'exif',cat:'img',ic:'pin',name:'إزالة بيانات الموقع',d:'احذف بيانات الجهاز والمكان من الصورة',k:'خصوصية موقع exif',soon:1},
+ {id:'pick',cat:'class',ic:'dice',name:'القرعة العشوائية',d:'اختر طالباً بعدل وأمام الجميع',k:'قرعة عشوائي اختيار طالب اسم'},
+ {id:'timer',cat:'class',ic:'timer',name:'مؤقت الحصة',d:'مؤقت كبير يُعرض على الشاشة مع تنبيه صوتي',k:'مؤقت وقت ساعة'},
+ {id:'groups',cat:'class',ic:'team',name:'تقسيم المجموعات',d:'وزّع الطلاب على مجموعات عشوائية في ثانية',k:'مجموعات تقسيم فرق'},
+ {id:'marks',cat:'grade',ic:'sheet',name:'رصد الدرجات',d:'اقرأ درجات الطلاب من ملف Excel أو CSV',k:'درجات رصد excel csv',soon:1},
+ {id:'pct',cat:'grade',ic:'pct',name:'النسب والتقديرات',d:'حوّل الدرجات إلى نسب وتقديرات',k:'نسبة تقدير',soon:1},
+ {id:'chart',cat:'grade',ic:'chart',name:'رسم بياني للنتائج',d:'اعرض نتائج الاختبار في رسم واضح',k:'رسم بياني نتائج',soon:1},
+ {id:'qr',cat:'comm',ic:'qr',name:'مولّد رمز QR',d:'حوّل أي رابط أو نص إلى رمز يمسحه الطلاب',k:'qr رمز رابط باركود'},
+ {id:'count',cat:'comm',ic:'count',name:'عدّاد الحروف والكلمات',d:'احسب حروف التغريدة أو الرسالة وكلماتها',k:'عداد حروف كلمات تغريدة'},
+ {id:'cutav',cat:'media',ic:'cut',name:'قص الصوت والفيديو',d:'خذ المقطع الذي تحتاجه من التسجيل',k:'قص فيديو صوت',soon:1},
+ {id:'gif',cat:'media',ic:'gif',name:'تحويل مقطع إلى GIF',d:'صورة متحركة خفيفة من مقطع قصير',k:'gif متحرك',soon:1}];
+
+let cat='all';
+const catBtns=()=>[{id:'all',name:'الكل'},...CATS].map(c=>`<button class="cat" data-c="${c.id}" aria-pressed="${c.id===cat}">${c.name}</button>`).join('');
+function renderList(){
+  $('#cats').innerHTML=catBtns();
+  const q=$('#q').value.trim().toLowerCase();
+  const match=t=>!q||(t.name+' '+t.d+' '+t.k).toLowerCase().includes(q);
+  const html=CATS.filter(c=>cat==='all'||cat===c.id).map(c=>{
+    const ts=TOOLS.filter(t=>t.cat===c.id&&match(t));if(!ts.length)return'';
+    return `<section class="drawer"><h2><span style="background:${c.c}"></span>${c.name}</h2><div class="grid">${ts.map(t=>`<button class="tool" data-t="${t.id}" ${t.soon?'disabled':''}><span class="ic" style="background:${c.c}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[t.ic]}</svg></span><span><b>${t.name}${t.soon?'<span class="soon">قريباً</span>':''}</b><small>${t.d}</small></span></button>`).join('')}</div></section>`}).join('');
+  $('#list').innerHTML=html||'<p class="empty">لا توجد أداة بهذا الاسم حتى الآن. جرّب كلمة أخرى.</p>';
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b){cat=b.dataset.c;renderList()}});
+$('#q').addEventListener('input',renderList);
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.tool');if(b&&!b.disabled)openTool(b.dataset.t)});
+
+/* لوحة الأداة */
+let cleanup=null;
+function openTool(id){
+  const t=TOOLS.find(x=>x.id===id);if(!t||!V[id])return;
+  if(cleanup){cleanup();cleanup=null}
+  $('#tt').textContent=t.name;$('#pane').innerHTML=`<p class="lead">${t.d}</p>`+V[id].html;
+  $('#sheet').classList.add('on');$('#sheet').scrollTop=0;document.body.style.overflow='hidden';
+  cleanup=V[id].init()||null;
+  if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+}
+function closeTool(){if(cleanup){cleanup();cleanup=null}$('#sheet').classList.remove('on');document.body.style.overflow='';}
+$('#back').addEventListener('click',()=>{closeTool();if(location.hash)history.pushState(null,'',location.pathname+location.search)});
+$('#home').addEventListener('click',e=>{e.preventDefault();closeTool();history.pushState(null,'',location.pathname+location.search)});
+const route=()=>{const h=location.hash.slice(1);if(h&&TOOLS.some(t=>t.id===h&&!t.soon))openTool(h);else closeTool()};
+window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on'))$('#back').click()});
+
+const drop=(accept,multi,label)=>`<label class="drop" id="dz"><input type="file" id="fi" accept="${accept}" ${multi?'multiple':''}><strong>${label}</strong><span class="msg">اضغط للاختيار أو اسحب الملفات هنا</span></label>`;
+function bindDrop(onFiles){
+  const dz=$('#dz'),fi=$('#fi');
+  fi.addEventListener('change',()=>{onFiles([...fi.files]);fi.value=''});
+  ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,()=>dz.classList.remove('over')));
+  dz.addEventListener('drop',e=>{e.preventDefault();onFiles([...e.dataTransfer.files])});
+}
+const needLib=n=>{if(!window[n]){toast('المكتبة ما زالت تُحمّل، حاول بعد ثوانٍ');return false}return true};
+const fileList=(arr,ordered)=>arr.map((f,i)=>`<li><span>${esc(f.name)}</span><em>${kb(f.size)}</em>${ordered?`<button class="mini" data-up="${i}" aria-label="أعلى">↑</button><button class="mini" data-dn="${i}" aria-label="أسفل">↓</button>`:''}<button class="mini" data-rm="${i}" aria-label="حذف">✕</button></li>`).join('');
+function listCtl(arr,render){
+  $('#fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.rm)arr.splice(+b.dataset.rm,1);
+    if(b.dataset.up&&+b.dataset.up>0){const i=+b.dataset.up;[arr[i-1],arr[i]]=[arr[i],arr[i-1]]}
+    if(b.dataset.dn&&+b.dataset.dn<arr.length-1){const i=+b.dataset.dn;[arr[i+1],arr[i]]=[arr[i],arr[i+1]]}
+    render()});
+}
+const toJpeg=(file,maxW,q)=>new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight;if(maxW&&w>maxW){h=Math.round(h*maxW/w);w=maxW}
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+    URL.revokeObjectURL(u);c.toBlob(b=>b?res({blob:b,w,h}):rej(),'image/jpeg',q)};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
+const base=n=>n.replace(/\.[^.]+$/,'');
+
+const V={};
+V.merge={html:drop('application/pdf',1,'اختر ملفات PDF')+'<ul class="files" id="fl"></ul><div class="row"><button class="btn" id="go" disabled>ادمج الملفات</button><span class="msg" id="st"></span></div>',
+ init(){const arr=[];const r=()=>{$('#fl').innerHTML=fileList(arr,1);$('#go').disabled=arr.length<2;$('#st').textContent=arr.length===1?'أضف ملفاً آخر على الأقل':''};
+  bindDrop(fs=>{arr.push(...fs.filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)));r()});listCtl(arr,r);
+  $('#go').addEventListener('click',async()=>{if(!needLib('PDFLib'))return;$('#st').textContent='جارٍ الدمج…';$('#go').disabled=true;
+   try{const out=await PDFLib.PDFDocument.create();for(const f of arr){const src=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});(await out.copyPages(src,src.getPageIndices())).forEach(p=>out.addPage(p))}
+    const bytes=await out.save();$('#st').textContent=`تم الدمج: ${out.getPageCount()} صفحة، ${kb(bytes.length)}`;await save('مدمج-عدة.pdf',new Blob([bytes],{type:'application/pdf'}))}
+   catch(e){$('#st').textContent='تعذّر قراءة أحد الملفات. تأكد أنه PDF سليم وغير محمي بكلمة مرور.'}$('#go').disabled=arr.length<2})}};
+
+V.split={html:drop('application/pdf',0,'اختر ملف PDF')+'<p class="msg" id="info"></p><div class="fld"><label for="rg">الصفحات المطلوبة</label><input id="rg" placeholder="مثال: 1-3، 5، 8" inputmode="numeric"></div><div class="row"><button class="btn" id="go" disabled>استخرج الصفحات</button><span class="msg" id="st"></span></div>',
+ init(){let file=null,doc=null;
+  bindDrop(async fs=>{file=fs[0];if(!file||!needLib('PDFLib'))return;try{doc=await PDFLib.PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true});$('#info').textContent=`${file.name}: ${doc.getPageCount()} صفحة`;$('#go').disabled=false}catch(e){$('#info').textContent='تعذّر فتح الملف'}});
+  $('#go').addEventListener('click',async()=>{const n=doc.getPageCount(),idx=[];
+   const txt=$('#rg').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[،]/g,',');
+   for(const part of txt.split(',')){const m=part.trim().match(/^(\d+)\s*-\s*(\d+)$/);if(m){let a=+m[1],b=+m[2];if(a>b)[a,b]=[b,a];for(let i=a;i<=b;i++)idx.push(i)}else if(/^\d+$/.test(part.trim()))idx.push(+part.trim())}
+   const ok=idx.filter(i=>i>=1&&i<=n).map(i=>i-1);if(!ok.length){$('#st').textContent=`اكتب أرقاماً بين 1 و ${n}`;return}
+   const out=await PDFLib.PDFDocument.create();(await out.copyPages(doc,ok)).forEach(p=>out.addPage(p));const bytes=await out.save();
+   $('#st').textContent=`ملف جديد: ${ok.length} صفحة`;await save(base(file.name)+'-صفحات.pdf',new Blob([bytes],{type:'application/pdf'}))})}};
+
+V.img2pdf={html:drop('image/*',1,'اختر الصور')+'<ul class="files" id="fl"></ul><div class="fld"><label for="ps">حجم الصفحة</label><select id="ps"><option value="a4">A4 مع هوامش</option><option value="fit">بمقاس الصورة نفسها</option></select></div><div class="row"><button class="btn" id="go" disabled>أنشئ ملف PDF</button><span class="msg" id="st"></span></div>',
+ init(){const arr=[];const r=()=>{$('#fl').innerHTML=fileList(arr,1);$('#go').disabled=!arr.length};
+  bindDrop(fs=>{arr.push(...fs.filter(f=>f.type.startsWith('image/')));r()});listCtl(arr,r);
+  $('#go').addEventListener('click',async()=>{if(!needLib('PDFLib'))return;$('#go').disabled=true;const out=await PDFLib.PDFDocument.create(),a4=$('#ps').value==='a4';
+   try{for(let i=0;i<arr.length;i++){$('#st').textContent=`صورة ${i+1} من ${arr.length}…`;const j=await toJpeg(arr[i],2000,.85);const im=await out.embedJpg(await j.blob.arrayBuffer());
+     if(a4){const W=595.28,H=841.89,m=28,s=Math.min((W-2*m)/j.w,(H-2*m)/j.h);const p=out.addPage([W,H]);p.drawImage(im,{x:(W-j.w*s)/2,y:(H-j.h*s)/2,width:j.w*s,height:j.h*s})}
+     else{const p=out.addPage([j.w,j.h]);p.drawImage(im,{x:0,y:0,width:j.w,height:j.h})}}
+    const bytes=await out.save();$('#st').textContent=`تم: ${arr.length} صفحة، ${kb(bytes.length)}`;await save('صور-عدة.pdf',new Blob([bytes],{type:'application/pdf'}))}
+   catch(e){$('#st').textContent='تعذّرت قراءة إحدى الصور'}$('#go').disabled=!arr.length})}};
+
+V.shrink={html:drop('image/*',1,'اختر الصور')+'<div class="fld"><label for="mw">أقصى عرض للصورة</label><select id="mw"><option value="0">بدون تغيير</option><option value="1920">1920 بكسل</option><option value="1280" selected>1280 بكسل (مناسب للمنصات)</option><option value="800">800 بكسل</option></select></div><div class="fld"><label for="qq">الجودة: <span id="qv">75</span>%</label><input type="range" id="qq" min="30" max="95" value="75"></div><div class="row"><button class="btn" id="go" disabled>صغّر الصور</button><span class="msg" id="st"></span></div><ul class="files cmp" id="res"></ul><p class="msg">تُحفظ الصور بصيغة JPG، ويُحذف معها ما فيها من بيانات الجهاز والموقع.</p>',
+ init(){let arr=[],outs=[];bindDrop(fs=>{arr=fs.filter(f=>f.type.startsWith('image/'));$('#go').disabled=!arr.length;$('#st').textContent=arr.length?`${arr.length} صورة جاهزة`:''});
+  $('#qq').addEventListener('input',()=>$('#qv').textContent=$('#qq').value);
+  $('#go').addEventListener('click',async()=>{outs.forEach(o=>URL.revokeObjectURL(o.url));outs=[];$('#res').innerHTML='';
+   for(const f of arr){try{const j=await toJpeg(f,+$('#mw').value,$('#qq').value/100);outs.push({name:base(f.name)+'-مصغرة.jpg',blob:j.blob,url:URL.createObjectURL(j.blob),from:f.size,w:j.w,h:j.h})}catch(e){}}
+   $('#res').innerHTML=outs.map((o,i)=>`<li><img src="${o.url}" alt=""><span>${esc(o.name)}<br><em>${kb(o.from)} ← ${kb(o.blob.size)} · ${o.w}×${o.h}</em></span><button class="btn alt" data-s="${i}">حفظ</button></li>`).join('');
+   const saved=outs.reduce((s,o)=>s+o.from-o.blob.size,0);$('#st').textContent=saved>0?`وفّرت ${kb(saved)}`:'تم'});
+  $('#res').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){const o=outs[+b.dataset.s];save(o.name,o.blob)}});
+  return()=>outs.forEach(o=>URL.revokeObjectURL(o.url))}};
+
+const namesFld='<div class="fld"><label for="nm">أسماء الطلاب، كل اسم في سطر</label><textarea id="nm" placeholder="محمد&#10;عبدالله&#10;فهد"></textarea></div>';
+const getNames=()=>$('#nm').value.split('\n').map(s=>s.trim()).filter(Boolean);
+const keepNames=()=>{$('#nm').value=store.get('odda-names','');$('#nm').addEventListener('input',()=>store.set('odda-names',$('#nm').value))};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+V.pick={html:'<div class="pick" id="pk" aria-live="polite">جاهز للقرعة</div><div class="row"><button class="btn" id="go">اسحب اسماً</button><label><input type="checkbox" id="once" checked> لا يتكرر الاسم</label><button class="btn alt" id="rs">ابدأ من جديد</button></div><p class="msg" id="st"></p>'+namesFld,
+ init(){keepNames();let used=[],tm=null;const st=()=>{const n=getNames();$('#st').textContent=`${n.length} اسم، سُحب منها ${used.length}`};st();$('#nm').addEventListener('input',st);
+  $('#rs').addEventListener('click',()=>{used=[];$('#pk').textContent='جاهز للقرعة';st()});
+  $('#go').addEventListener('click',()=>{let pool=getNames();if($('#once').checked)pool=pool.filter(n=>!used.includes(n));
+   if(!pool.length){$('#pk').textContent=getNames().length?'انتهت الأسماء':'أضف الأسماء أولاً';return}
+   const win=pool[Math.floor(Math.random()*pool.length)];clearInterval(tm);$('#go').disabled=true;
+   const end=()=>{clearInterval(tm);$('#pk').textContent=win;used.push(win);$('#go').disabled=false;st()};
+   if(reduce||pool.length<2)return end();let k=0;tm=setInterval(()=>{$('#pk').textContent=pool[k++%pool.length];if(k>18)end()},80)});
+  return()=>clearInterval(tm)}};
+
+V.timer={html:'<div class="big" id="tv">05:00</div><div class="row" style="justify-content:center"><button class="btn" id="ss">ابدأ</button><button class="btn alt" id="rs">إعادة</button><button class="btn alt" id="fs">ملء الشاشة</button></div><div class="row" style="justify-content:center" id="pr"></div><div class="fld" style="max-width:260px;margin-inline:auto"><label for="mn">وقت مخصص بالدقائق</label><input type="number" id="mn" min="1" max="180" value="5" inputmode="numeric"></div>',
+ init(){let total=300,left=300,run=false,tm=null,ac=null,endAt=0;
+  $('#pr').innerHTML=[1,3,5,10,15,45].map(m=>`<button class="btn alt" data-m="${m}">${m} د</button>`).join('');
+  const show=()=>{const m=Math.floor(left/60),s=left%60;$('#tv').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#tv').style.color=left<=10&&left>0?'var(--red)':''};
+  const beep=()=>{if(!ac)return;[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.3);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})};
+  const stop=()=>{run=false;clearInterval(tm);$('#ss').textContent='ابدأ'};
+  const set=m=>{stop();total=left=Math.round(m*60);show()};
+  $('#pr').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){$('#mn').value=b.dataset.m;set(+b.dataset.m)}});
+  $('#mn').addEventListener('change',()=>{const v=+$('#mn').value;if(v>0)set(v)});
+  $('#ss').addEventListener('click',()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+   if(run)return stop();if(left<=0)left=total;run=true;$('#ss').textContent='إيقاف مؤقت';endAt=Date.now()+left*1000;
+   tm=setInterval(()=>{left=Math.max(0,Math.round((endAt-Date.now())/1000));show();if(left<=0){stop();beep();$('#tv').textContent='انتهى الوقت'}},250)});
+  $('#rs').addEventListener('click',()=>{stop();left=total;show()});
+  $('#fs').addEventListener('click',()=>{const el=$('#tv');if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast('ملء الشاشة غير متاح هنا'));else toast('ملء الشاشة غير متاح هنا')});
+  show();return()=>clearInterval(tm)}};
+
+V.groups={html:namesFld+'<div class="row"><div class="fld" style="margin:0"><label for="gn">عدد المجموعات</label><input type="number" id="gn" min="2" max="20" value="4" inputmode="numeric" style="width:120px"></div><button class="btn" id="go" style="align-self:end">وزّع الطلاب</button><button class="btn alt" id="cp" style="align-self:end" disabled>نسخ النتيجة</button></div><div class="groups" id="gr"></div>',
+ init(){keepNames();let txt='';
+  $('#go').addEventListener('click',()=>{const n=getNames(),g=Math.max(2,Math.min(20,+$('#gn').value||2));if(!n.length){$('#gr').innerHTML='<p class="msg">أضف الأسماء أولاً</p>';return}
+   for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+   const gs=Array.from({length:g},()=>[]);n.forEach((x,i)=>gs[i%g].push(x));
+   $('#gr').innerHTML=gs.map((m,i)=>`<div><h3>المجموعة ${i+1}</h3>${m.map(esc).join('<br>')||'—'}</div>`).join('');
+   txt=gs.map((m,i)=>`المجموعة ${i+1}:\n${m.join('\n')}`).join('\n\n');$('#cp').disabled=false});
+  $('#cp').addEventListener('click',()=>navigator.clipboard.writeText(txt).then(()=>toast('تم النسخ')).catch(()=>toast('تعذّر النسخ')))}};
+
+V.qr={html:'<div class="fld"><label for="qt">الرابط أو النص</label><input id="qt" placeholder="https://…" dir="auto"></div><div class="fld"><label for="qs">المقاس</label><select id="qs"><option value="6">صغير</option><option value="10" selected>متوسط</option><option value="16">كبير للطباعة</option></select></div><canvas class="qr" id="qc" width="0" height="0"></canvas><div class="row"><button class="btn" id="sv" disabled>احفظ الصورة</button><span class="msg" id="st"></span></div>',
+ init(){const draw=()=>{const t=$('#qt').value.trim(),c=$('#qc');if(!t){c.width=c.height=0;$('#sv').disabled=true;return}if(!needLib('qrcode'))return;
+   try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(t,'Byte');q.make();const n=q.getModuleCount(),s=+$('#qs').value,pad=4*s;
+    c.width=c.height=n*s+pad*2;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#13233a';
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(pad+k*s,pad+r*s,s,s);$('#sv').disabled=false;$('#st').textContent=''}
+   catch(e){$('#st').textContent='النص طويل جداً لرمز واحد';$('#sv').disabled=true}};
+  $('#qt').addEventListener('input',draw);$('#qs').addEventListener('change',draw);
+  $('#sv').addEventListener('click',()=>$('#qc').toBlob(b=>b&&save('رمز-QR.png',b),'image/png'))}};
+
+V.count={html:'<div class="fld"><label for="ct">النص</label><textarea id="ct" dir="auto" placeholder="الصق التغريدة أو الرسالة هنا"></textarea></div><div class="stats" id="cs"></div><p class="msg" id="xl"></p>',
+ init(){const r=()=>{const t=$('#ct').value,ch=[...t].length,w=(t.trim().match(/\S+/g)||[]).length,l=t?t.split('\n').length:0,noSp=[...t.replace(/\s/g,'')].length;
+   $('#cs').innerHTML=[[ch,'حرف مع المسافات'],[noSp,'حرف بدون مسافات'],[w,'كلمة'],[l,'سطر'],[Math.max(0,Math.ceil(w/180)),'دقيقة قراءة تقريباً']].map(([v,k])=>`<div><b>${v}</b><small>${k}</small></div>`).join('');
+   $('#xl').textContent=ch>280?`تجاوزت 280 حرفاً بـ ${ch-280}، وهذا مناسب للحسابات الموثقة فقط`:`باقي ${280-ch} حرف على حد التغريدة العادية`};
+  $('#ct').addEventListener('input',r);r()}};
+
+renderList();route();
+}
+</script>
+</body>
+</html>
