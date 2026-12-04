@@ -37,7 +37,7 @@ button{cursor:pointer}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#" id="home"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#123661" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg></i>عُدّة</a>
-  <small>معلم تقني @asiltrain76</small>
+  <small>معلم تقني <bdi dir="ltr">@asiltrain76</bdi></small>
 </div></header>
 
 <style>
@@ -149,6 +149,25 @@ button{cursor:pointer}
 canvas.qr{display:block;margin:16px auto;max-width:100%;background:#fff;border-radius:12px;padding:12px}
 .cmp{display:grid;gap:10px}
 .cmp img{max-height:90px;max-width:120px;border-radius:8px;flex:none}
+.bars{display:grid;gap:8px;margin:12px 0 22px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.bars i{display:block;height:22px;border-radius:6px;background:var(--line)}
+.bars i b{display:block;height:100%;border-radius:6px}
+.bars em{font-style:normal;color:var(--mute);white-space:nowrap;text-align:start}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:20px}
+.lists>div{background:var(--card);border-radius:14px;padding:14px}
+.lists h3{font-size:17px;margin-bottom:6px}
+.lists ol{margin:0;padding-inline-start:1.4em}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
+.tbl th{background:var(--card);font-weight:600}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pane h3.sec{font-size:19px;margin:22px 0 8px}
+details.scale{background:var(--card);border-radius:12px;padding:10px 14px;margin:12px 0}
+details.scale summary{cursor:pointer;font-weight:500;min-height:28px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:8px}
+.sgrid label{display:grid;gap:4px;font-size:14px}
+.sgrid input,.sgrid select{border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px;min-height:44px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 </style>
@@ -163,12 +182,12 @@ canvas.qr{display:block;margin:16px auto;max-width:100%;background:#fff;border-r
 </style>
 <footer class="foot band">
   <p><b>عُدّة</b>، أدوات مجانية تعمل داخل متصفحك</p>
-  <p>معلم تقني @asiltrain76</p>
+  <p>معلم تقني <bdi dir="ltr">@asiltrain76</bdi></p>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1" crossorigin="anonymous" defer></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -214,8 +233,7 @@ const TOOLS=[
  {id:'pick',cat:'class',ic:'dice',name:'القرعة العشوائية',d:'اختر طالباً بعدل وأمام الجميع',k:'قرعة عشوائي اختيار طالب اسم'},
  {id:'timer',cat:'class',ic:'timer',name:'مؤقت الحصة',d:'مؤقت كبير يُعرض على الشاشة مع تنبيه صوتي',k:'مؤقت وقت ساعة'},
  {id:'groups',cat:'class',ic:'team',name:'تقسيم المجموعات',d:'وزّع الطلاب على مجموعات عشوائية في ثانية',k:'مجموعات تقسيم فرق'},
- {id:'marks',cat:'grade',ic:'sheet',name:'رصد الدرجات',d:'اقرأ درجات الطلاب من ملف Excel أو CSV',k:'درجات رصد excel csv',soon:1},
- {id:'pct',cat:'grade',ic:'pct',name:'النسب والتقديرات',d:'حوّل الدرجات إلى نسب وتقديرات',k:'نسبة تقدير',soon:1},
+ {id:'analyze',cat:'grade',ic:'sheet',name:'تحليل نتائج الاختبار',d:'ارفع ملف الدرجات، وخذ المتوسط والتقديرات وقوائم الطلاب في ملف Excel',k:'تحليل نتائج درجات اختبار excel csv نسبة تقدير متوسط متعثرين متميزين'},
  {id:'chart',cat:'grade',ic:'chart',name:'رسم بياني للنتائج',d:'اعرض نتائج الاختبار في رسم واضح',k:'رسم بياني نتائج',soon:1},
  {id:'qr',cat:'comm',ic:'qr',name:'مولّد رمز QR',d:'حوّل أي رابط أو نص إلى رمز يمسحه الطلاب',k:'qr رمز رابط باركود'},
  {id:'count',cat:'comm',ic:'count',name:'عدّاد الحروف والكلمات',d:'احسب حروف التغريدة أو الرسالة وكلماتها',k:'عداد حروف كلمات تغريدة'},
@@ -371,6 +389,62 @@ V.count={html:'<div class="fld"><label for="ct">النص</label><textarea id="ct
    $('#cs').innerHTML=[[ch,'حرف مع المسافات'],[noSp,'حرف بدون مسافات'],[w,'كلمة'],[l,'سطر'],[Math.max(0,Math.ceil(w/180)),'دقيقة قراءة تقريباً']].map(([v,k])=>`<div><b>${v}</b><small>${k}</small></div>`).join('');
    $('#xl').textContent=ch>280?`تجاوزت 280 حرفاً بـ ${ch-280}، وهذا مناسب للحسابات الموثقة فقط`:`باقي ${280-ch} حرف على حد التغريدة العادية`};
   $('#ct').addEventListener('input',r);r()}};
+
+/* تحليل نتائج الاختبار: مكتبة Excel تُحمّل عند فتح الأداة فقط */
+let xlsxP=null;
+const loadXlsx=()=>xlsxP||(xlsxP=new Promise((res,rej)=>{if(window.XLSX)return res();const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.integrity='sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw';s.crossOrigin='anonymous';
+  s.onload=()=>res();s.onerror=()=>{xlsxP=null;rej()};document.head.appendChild(s)}));
+const toNum=v=>{if(typeof v==='number')return isFinite(v)?v:null;const s=String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.');return s!==''&&isFinite(+s)?+s:null};
+const r2=x=>Math.round(x*100)/100;
+const LV=[{k:'ex',n:'ممتاز',c:'#1d9a8a'},{k:'vg',n:'جيد جداً',c:'#2f8fd8'},{k:'gd',n:'جيد',c:'#7a4fd6'},{k:'ok',n:'مقبول',c:'#f08a00'},{k:'lo',n:'دون المقبول',c:'#e2463a'}];
+const SAMPLE=[['اسم الطالب','الدرجة'],['محمد العتيبي',19],['عبدالله القحطاني',17.5],['فهد الدوسري',12],['سعود الشمري',8],['خالد الغامدي',15],['عمر الزهراني',20],['يوسف الحربي',14],['سلمان المطيري',9.5],['تركي العنزي',16],['ناصر السبيعي',18],['ريان الشهري',11],['زياد المالكي','غائب'],['حمد البقمي',13.5],['مشعل الرشيدي',17],['بندر العمري',6],['فيصل الجهني',15.5],['راكان الثبيتي',19.5],['عبدالرحمن السهلي',10],['ماجد الخالدي',14.5],['نواف العصيمي',16.5]];
+V.analyze={html:drop('.xlsx,.xls,.csv',0,'اختر ملف الدرجات (Excel أو CSV)')+`<div class="row"><button class="btn alt" id="smp">جرّب بمثال جاهز</button><button class="btn alt" id="tpl">حمّل نموذجاً فارغاً</button><span class="msg" id="ld"></span></div>
+<div id="cfg" hidden><p class="msg" id="fn"></p>
+<div class="sgrid"><label>عمود الأسماء<select id="cn"></select></label><label>عمود الدرجات<select id="cg"></select></label><label>الدرجة العظمى<input type="number" id="mx" min="1" inputmode="decimal"></label></div>
+<details class="scale"><summary>سلم التقديرات (عدّله حسب مرحلتك)</summary><div class="sgrid">
+<label>ممتاز من %<input type="number" id="t-ex" value="90"></label><label>جيد جداً من %<input type="number" id="t-vg" value="80"></label><label>جيد من %<input type="number" id="t-gd" value="65"></label><label>مقبول من %<input type="number" id="t-ok" value="50"></label></div></details>
+<div class="row"><button class="btn" id="go">حلّل النتائج</button><button class="btn alt" id="sv" disabled>احفظ ملف Excel</button></div></div>
+<div id="out"></div>`,
+ init(){let rows=null,res=null;const sel=(id,opts,v)=>{$(id).innerHTML=opts.map((o,i)=>`<option value="${i}" ${i===v?'selected':''}>${esc(o)}</option>`).join('')};
+  loadXlsx().then(()=>$('#ld').textContent='').catch(()=>$('#ld').textContent='تعذّر تحميل مكتبة Excel، تأكد من الاتصال ثم أعد فتح الأداة');
+  const setup=(data,label)=>{let h=data.findIndex(r=>r.filter(c=>String(c).trim()!=='').length>=2);if(h<0){$('#fn').textContent='لم أجد بيانات في الملف';$('#cfg').hidden=false;return}
+   const head=data[h].map((c,i)=>String(c).trim()||`العمود ${i+1}`);rows=data.slice(h+1).filter(r=>r.some(c=>String(c).trim()!==''));
+   const numR=head.map((_,i)=>rows.filter(r=>toNum(r[i])!==null).length/Math.max(1,rows.length));
+   const txtR=head.map((_,i)=>rows.filter(r=>String(r[i]??'').trim()!==''&&toNum(r[i])===null).length/Math.max(1,rows.length));
+   const cn=txtR.indexOf(Math.max(...txtR));let cg=-1,best=0;numR.forEach((v,i)=>{if(i!==cn&&v>=best&&v>0){best=v;cg=i}});
+   sel('#cn',head,cn);sel('#cg',head,cg<0?0:cg);guessMax();$('#fn').textContent=`${label}: ${rows.length} صف. تأكد من الأعمدة ثم اضغط «حلّل النتائج».`;$('#cfg').hidden=false;$('#out').innerHTML='';$('#sv').disabled=true};
+  const guessMax=()=>{const g=+$('#cg').value,m=Math.max(0,...rows.map(r=>toNum(r[g])).filter(x=>x!==null));$('#mx').value=[5,10,15,20,25,30,40,50,60,100].find(x=>x>=m)||Math.ceil(m)};
+  $('#cg').addEventListener('change',guessMax);
+  bindDrop(async fs=>{const f=fs[0];if(!f)return;$('#ld').textContent='جارٍ قراءة الملف…';try{await loadXlsx();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];
+   setup(XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true}),f.name);$('#ld').textContent=''}catch(e){$('#ld').textContent='تعذّرت قراءة الملف. احفظه بصيغة xlsx أو csv وجرّب مرة أخرى.'}});
+  $('#smp').addEventListener('click',()=>{setup(SAMPLE.map(r=>r.slice()),'مثال تجريبي بأسماء وهمية');$('#go').click()});
+  $('#tpl').addEventListener('click',async()=>{try{await loadXlsx()}catch(e){return toast('مكتبة Excel غير متاحة')}const ws=XLSX.utils.aoa_to_sheet([['اسم الطالب','الدرجة'],...Array.from({length:30},()=>['',''])]);ws['!cols']=[{wch:28},{wch:10}];
+   const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};XLSX.utils.book_append_sheet(wb,ws,'الدرجات');save('نموذج-درجات.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]))});
+  $('#go').addEventListener('click',()=>{if(!rows)return;const cn=+$('#cn').value,cg=+$('#cg').value,mx=+$('#mx').value;if(!(mx>0))return toast('اكتب الدرجة العظمى');
+   const T=['ex','vg','gd','ok'].map(k=>+$('#t-'+k).value);const lvl=p=>p>=T[0]?0:p>=T[1]?1:p>=T[2]?2:p>=T[3]?3:4;
+   const all=rows.map(r=>({name:String(r[cn]??'').trim(),s:toNum(r[cg])})).filter(x=>x.name);
+   const pres=all.filter(x=>x.s!==null).map(x=>({...x,p:r2(x.s/mx*100),l:lvl(x.s/mx*100)})).sort((a,b)=>b.s-a.s);const abs=all.filter(x=>x.s===null);
+   if(!pres.length){$('#out').innerHTML='<p class="msg">لم أجد درجات رقمية في العمود المختار</p>';return}
+   pres.forEach((x,i)=>x.rk=i&&x.s===pres[i-1].s?pres[i-1].rk:i+1);
+   const sc=pres.map(x=>x.s),n=sc.length,mean=sc.reduce((a,b)=>a+b,0)/n,srt=[...sc].sort((a,b)=>a-b),med=n%2?srt[(n-1)/2]:(srt[n/2-1]+srt[n/2])/2,sd=Math.sqrt(sc.reduce((a,b)=>a+(b-mean)**2,0)/n);
+   const cnt=LV.map((_,i)=>pres.filter(x=>x.l===i).length),pass=n-cnt[4];
+   res={pres,abs,mx,mean,med,sd,cnt,pass,n,T};
+   const tile=(v,k)=>`<div><b>${v}</b><small>${k}</small></div>`;
+   $('#out').innerHTML=`<h3 class="sec">ملخص الفصل</h3><div class="stats">${tile(r2(mean),'المتوسط من '+mx)}${tile(r2(mean/mx*100)+'%','نسبة المتوسط')}${tile(r2(pass/n*100)+'%','نسبة النجاح')}${tile(srt[n-1],'أعلى درجة')}${tile(srt[0],'أدنى درجة')}${tile(r2(med),'الوسيط')}${tile(n,'حاضر')}${tile(abs.length,'غائب')}</div>
+<h3 class="sec">توزيع التقديرات</h3><div class="bars">${LV.map((L,i)=>`<div><span>${L.n}</span><i><b style="width:${cnt[i]/n*100}%;background:${L.c}"></b></i><em>${cnt[i]} (${Math.round(cnt[i]/n*100)}%)</em></div>`).join('')}</div>
+<div class="lists"><div><h3 style="color:#e2463a">يحتاجون دعماً (${cnt[4]})</h3>${cnt[4]?'<ol>'+pres.filter(x=>x.l===4).map(x=>`<li>${esc(x.name)} — ${x.s}</li>`).join('')+'</ol>':'<p class="msg">لا يوجد، ما شاء الله</p>'}</div>
+<div><h3 style="color:#1d9a8a">المتميزون (${cnt[0]})</h3>${cnt[0]?'<ol>'+pres.filter(x=>x.l===0).map(x=>`<li>${esc(x.name)} — ${x.s}</li>`).join('')+'</ol>':'<p class="msg">لا يوجد</p>'}</div></div>
+<h3 class="sec">ترتيب الطلاب</h3><div class="scroll"><table class="tbl"><thead><tr><th>الترتيب</th><th>الاسم</th><th>الدرجة</th><th>النسبة</th><th>التقدير</th></tr></thead><tbody>${pres.map(x=>`<tr><td class="n">${x.rk}</td><td>${esc(x.name)}</td><td class="n">${x.s}</td><td class="n">${x.p}%</td><td>${LV[x.l].n}</td></tr>`).join('')}${abs.map(x=>`<tr><td class="n">—</td><td>${esc(x.name)}</td><td colspan="3">غائب أو بلا درجة</td></tr>`).join('')}</tbody></table></div>
+<p class="msg">الانحراف المعياري ${r2(sd)}، وكلما صغر كانت درجات الطلاب متقاربة أكثر.</p>`;
+   $('#sv').disabled=false});
+  $('#sv').addEventListener('click',()=>{if(!res||!window.XLSX)return;const {pres,abs,mx,mean,med,sd,cnt,pass,n}=res;const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+   const add=(name,aoa,cols)=>{const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=cols.map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,name)};
+   add('الملخص',[['البيان','القيمة'],['عدد الطلاب',n+abs.length],['الحاضرون',n],['الغائبون',abs.length],['الدرجة العظمى',mx],['المتوسط',r2(mean)],['نسبة المتوسط %',r2(mean/mx*100)],['الوسيط',r2(med)],['أعلى درجة',pres[0].s],['أدنى درجة',pres[n-1].s],['الانحراف المعياري',r2(sd)],['نسبة النجاح %',r2(pass/n*100)],[],['التقدير','العدد','النسبة %'],...LV.map((L,i)=>[L.n,cnt[i],r2(cnt[i]/n*100)]),[],['عُدّة | معلم تقني @asiltrain76']],[24,12,12]);
+   add('الترتيب',[['الترتيب','اسم الطالب','الدرجة','النسبة %','التقدير'],...pres.map(x=>[x.rk,x.name,x.s,x.p,LV[x.l].n]),...abs.map(x=>['',x.name,'غائب','',''])],[9,28,9,10,12]);
+   add('يحتاجون دعماً',[['اسم الطالب','الدرجة','النسبة %'],...pres.filter(x=>x.l===4).map(x=>[x.name,x.s,x.p])],[28,9,10]);
+   add('المتميزون',[['اسم الطالب','الدرجة','النسبة %'],...pres.filter(x=>x.l===0).map(x=>[x.name,x.s,x.p])],[28,9,10]);
+   save('تحليل-نتائج-الاختبار.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]))})}};
 
 renderList();route();
 }
